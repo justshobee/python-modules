@@ -1,5 +1,11 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int, grow: float):
+    def __init__(
+                self,
+                name: str,
+                height: float,
+                age: int,
+                grow: float
+            ) -> None:
         self.name = name
         self.height = height
         self._age = age

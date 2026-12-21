@@ -1,11 +1,24 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(
+                self,
+                name: str,
+                height: float,
+                age: int,
+                grow: float = 0.0
+            ) -> None:
         self.name = name
         self.height = height
-        self.age = age
+        self._age = age
+        self._grow = grow
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.height, 1)}cm, {self.age} days old")
+        print(f"{self.name}: {round(self.height, 1)}cm, {self._age} days old")
+
+    def grow(self) -> None:
+        self.height += self._grow
+
+    def age(self) -> None:
+        self._age += 1
 
 
 def ft_plant_factory(plants) -> None:

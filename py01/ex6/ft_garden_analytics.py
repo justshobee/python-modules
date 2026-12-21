@@ -30,7 +30,7 @@ class Plant:
             print(False)
 
     @classmethod
-    def anonymous(cls):
+    def anonymous(cls) -> None:
         return cls("Unknown plant", 0.00, 0)
 
     def show(self) -> None:
@@ -125,15 +125,15 @@ class Seed(Flower):
                 name: str,
                 height: float,
                 age: int,
-                grow: float,
                 color: str,
+                grow: float,
                 nbr_seed: int
-            ):
+            ) -> None:
         super().__init__(name, height, age, grow, color)
         self.nbr_seed = nbr_seed
         self.__seed = 0
 
-    def bloom(self):
+    def bloom(self) -> None:
         super().bloom()
         self.__seed += self.nbr_seed
 
@@ -176,7 +176,7 @@ def ft_garden_analytics() -> None:
     t.show_static()
     print()
     print("=== Seed")
-    s = Seed("Sunflower", 80.00, 45, 1.00, "Yellow", 42)
+    s = Seed("Sunflower", 80.00, 45, "Yellow", 1.00,  42)
     s.show()
     s.grow_age_bloom()
     s.show()
