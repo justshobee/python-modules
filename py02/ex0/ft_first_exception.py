@@ -3,19 +3,23 @@ def input_temperature(temp_str: str) -> int:
     return int(temp_str)
 
 
-def test_temperature(value: str) -> None:
+def check_temperature(value: str) -> None:
     try:
         print(f"Temperature is now {input_temperature(value)}°C")
-    except ValueError:
+    except Exception:
         print("Caught input_temperature error: ", end="")
         print(f"invalid literal for int() with base 10: '{value}'")
 
 
-if __name__ == "__main__":
+def test_temperature() -> None:
     print("=== Garden Temperature ===")
     print()
-    test_temperature("25")
+    check_temperature("25")
     print()
-    test_temperature("fwef")
+    check_temperature("fwef")
     print()
     print("All tests completed - program didn't crash!")
+
+
+if __name__ == "__main__":
+    test_temperature()
