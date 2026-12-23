@@ -1,9 +1,9 @@
 def input_temperature(temp_str: str) -> int:
-    print(f"Input data is '{temp_str}'")
     return int(temp_str)
 
 
 def check_temperature(value: str) -> None:
+    print(f"Input data is '{value}'")
     try:
         print(f"Temperature is now {input_temperature(value)}°C")
     except Exception:
