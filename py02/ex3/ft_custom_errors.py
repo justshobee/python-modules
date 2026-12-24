@@ -10,10 +10,6 @@ class WaterError(GardenError):
     pass
 
 
-def garden_err():
-    raise GardenError("")
-
-
 def plant_err():
     raise PlantError("The tomato plant is wilting!")
 
