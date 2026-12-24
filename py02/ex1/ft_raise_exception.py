@@ -9,8 +9,8 @@ def check_temperature(value: str) -> None:
         tmp = input_temperature(value)
         if tmp >= 0 and tmp <= 40:
             print(f"Temperature is now {tmp}°C")
-        if tmp < 0:
-            raise Exception(f"{tmp}°C is too hot for plants (min 0°C)")
+        elif tmp < 0:
+            raise Exception(f"{tmp}°C is too cold for plants (min 0°C)")
         elif tmp > 40:
             raise Exception(f"{tmp}°C is too hot for plants (max 40°C)")
         else:

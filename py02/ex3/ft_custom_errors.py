@@ -1,5 +1,6 @@
 class GardenError(Exception):
-    pass
+    def __init__(self, msg: str = "Unknown plant error"):
+        super().__init__(msg)
 
 
 class PlantError(GardenError):
@@ -10,11 +11,11 @@ class WaterError(GardenError):
     pass
 
 
-def plant_err():
+def plant_err() -> None:
     raise PlantError("The tomato plant is wilting!")
 
 
-def water_err():
+def water_err() -> None:
     raise WaterError("Not enough water in the tank!")
 
 

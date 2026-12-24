@@ -1,4 +1,6 @@
 class GardenError(Exception):
+    def __init__(self, msg: str = "Unknown plant error"):
+        super().__init__(msg)
     pass
 
 
