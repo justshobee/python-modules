@@ -35,13 +35,19 @@ def ft_print_set(player_achievements: set[str], msg: str) -> None:
 
 
 def ft_achievement_tracker() -> None:
-    players_name: list[str] = ["Mohammed", "Brahim", "Aymen", "Shobee", "Tesla"]
+    players_name: list[str] = [
+        "Mohammed",
+        "Brahim",
+        "Aymen",
+        "Shobee",
+        "Tesla",
+    ]
     players: list[set[str]] = [
         gen_player_achievements(),
         gen_player_achievements(),
         gen_player_achievements(),
         gen_player_achievements(),
-        gen_player_achievements()
+        gen_player_achievements(),
     ]
     i: int = 0
     while i < len(players_name):
