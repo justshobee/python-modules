@@ -21,7 +21,7 @@ def ft_score_analytics() -> None:
     while i < size:
         try:
             scores.append(int(lists[i]))
-        except Exception:
+        except ValueError:
             print(f" Invalid parameter: '{lists[i]}'")
             print("----------------------------------------")
 
