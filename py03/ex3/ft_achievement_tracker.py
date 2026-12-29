@@ -3,28 +3,42 @@ import random as rand
 
 def gen_player_achievements() -> set[str]:
     achievements: list[str] = [
-        "Crafting Genius",
-        "World Savior",
-        "Master Explorer",
-        "Collector Supreme",
-        "Untouchable",
-        "Boss Slayer",
-        "Strategist",
-        "Unstoppable",
-        "Speed Runner",
-        "Survivor",
-        "Treasure Hunter",
-        "First Steps",
-        "Sharp Mind",
-        "Hidden Path Finder",
-        "Dragon Tamer",
-        "Night Owl",
+        "All work and no play makes Jack a dull boy",
+        "Attendee",
+        "Bonus Hunter",
+        "Code Explorer",
+        "Curious wanderer",
+        "Home is where the code is",
+        "I have no idea what I'm doing",
+        "I'm reliable !",
+        "Rigorous Basterd",
+        "Welcome, Cadet !",
+        "A higher state of Consciousness",
+        "Around The World",
+        "Awake",
+        "Business Angel",
+        "Corewar Champion",
+        "Film buff",
+        "Hackerman",
+        "I found the answer",
+        "I found the bug!",
+        "I got hit by a bike",
+        "Low Level Master",
+        "Make it rain",
+        "Pioneer",
+        "Pixelation",
+        "Relentless Tester",
+        "Serial examiner",
+        "Shellcode for dummies",
+        "Sleep is for the weak",
+        "Worldbuilder",
+        "Writer's soul",
     ]
     player_achievements: set[str] = set()
     rand_nbr_ach: int = rand.randint(1, 10)
     i: int = 0
     while i < rand_nbr_ach:
-        randint = rand.randint(0, 15)
+        randint = rand.randint(0, 29)
         player_achievements.add(achievements[randint])
         i += 1
     return player_achievements
