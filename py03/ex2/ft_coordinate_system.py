@@ -18,9 +18,7 @@ def str_to_float(
         try:
             coordinates.append(float(coordinate))
         except ValueError:
-            raise ValueError(
-                f"Invalid coordinate: '{coordinate}'"
-            ) from None
+            raise ValueError(f"Invalid coordinate: '{coordinate}'") from None
     return (coordinates[0], coordinates[1], coordinates[2])
 
 
@@ -38,8 +36,8 @@ def get_player_pos() -> tuple[float, float, float]:
                     "Invalid syntax: exactly 3 coordinates are required."
                 )
             l_coordinates = split_coordinates(l_coordinates)
-            t_coordinates: tuple[float, float, float] = (
-                str_to_float(l_coordinates)
+            t_coordinates: tuple[float, float, float] = str_to_float(
+                l_coordinates
             )
             valid = True
         except ValueError as err:
@@ -52,9 +50,7 @@ def calc_distance(
     p2: tuple[float, float, float],
 ) -> float:
     distance: float = math.sqrt(
-        (p2[0] - p1[0]) ** 2
-        + (p2[1] - p1[1]) ** 2
-        + (p2[2] - p1[2]) ** 2
+        (p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2 + (p2[2] - p1[2]) ** 2
     )
 
     return round(distance, 4)
@@ -71,7 +67,10 @@ def ft_coordinate_system() -> None:
     print("Get a second set of coordinates")
     point1 = point2
     point2 = get_player_pos()
-    print(f"Distance between the 2 sets of coordinates: {calc_distance(point1, point2)}")
+    print(
+        "Distance between the 2 sets of coordinates: "
+        f"{calc_distance(point1, point2)}"
+    )
 
 
 if __name__ == "__main__":
