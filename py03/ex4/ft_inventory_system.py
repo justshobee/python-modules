@@ -46,26 +46,23 @@ def ft_inventory_system() -> None:
     print(f"Item list: {inventory_list}")
 
     sum_val: int = sum(inventory_dict.values())
-    print(
-        f"Total quantity of the {len(inventory_dict)}"
-        f" items: {sum_val}"
-    )
+    print(f"Total quantity of the {len(inventory_dict)}" f" items: {sum_val}")
 
-    min: list[str] = list()
-    max: list[str] = list()
+    min_item: tuple[str, int] | None = None
+    max_item: tuple[str, int] | None = None
+
     for key, val in inventory_dict.items():
-        print(f"Item {key} represents {round(((val / sum_val) * 100), 1)}%")
-        if len(min) == 0:
-            min = [key, str(val)]
-        elif (min[1] > str(val)):
-            min = [key, str(val)]
-        if len(max) == 0:
-            max = [key, str(val)]
-        elif (max[1] < str(val)):
-            max = [key, str(val)]
+        print(f"Item {key} represents {round((val / sum_val) * 100, 1)}%")
+        if min_item is None or val < min_item[1]:
+            min_item = (key, val)
+        if max_item is None or val > max_item[1]:
+            max_item = (key, val)
 
-    print(f"Item most abundant: {max[0]} with quantity {int(max[1])}")
-    print(f"Item least abundant: {min[0]} with quantity {int(min[1])}")
+    if min_item is not None and max_item is not None:
+        print(f"Item most abundant: {max_item[0]} with quantity {max_item[1]}")
+        print(
+            f"Item least abundant: {min_item[0]} with quantity {min_item[1]}"
+        )
 
     inventory_dict.update({"magic_item": 1})
     print(f"Updated inventory: {inventory_dict}")

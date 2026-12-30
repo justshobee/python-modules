@@ -29,4 +29,4 @@ print(f"Score dict: {scores}")
 avg_score: float = sum(scores.values()) / len(scores)
 print(f"Score average is {round(avg_score, 2)}")
 h_scores: dict[str, int] = {k: v for k, v in scores.items() if v > avg_score}
-print(h_scores)
+print(f"High scores: {h_scores}")

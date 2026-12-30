@@ -29,7 +29,7 @@ def ft_score_analytics() -> None:
     if len(scores) > 0:
         game(scores)
     else:
-        print("No scores provided.", end="")
+        print("No scores provided.", end=" ")
         print("Usage: python3 ft_score_analytics.py <score1> <score2> ...")
 
 
