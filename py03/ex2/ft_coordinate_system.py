@@ -1,48 +1,23 @@
 import math
 
 
-def split_coordinates(l_coordinates: list[str]) -> list[str]:
-    i = 0
-    while i < len(l_coordinates):
-        l_coordinates[i] = l_coordinates[i].strip()
-        i += 1
-    return l_coordinates
-
-
-def str_to_float(
-    l_coordinates: list[str],
-) -> tuple[float, float, float]:
-    coordinates: list[float] = []
-
-    for coordinate in l_coordinates:
-        try:
-            coordinates.append(float(coordinate))
-        except ValueError:
-            raise ValueError(f"Invalid coordinate: '{coordinate}'") from None
-    return (coordinates[0], coordinates[1], coordinates[2])
-
-
 def get_player_pos() -> tuple[float, float, float]:
-    valid: bool = False
-
-    while not valid:
+    while True:
+        text: str = input(
+            "Enter new coordinates as floats in format 'x,y,z': "
+        )
         try:
-            coordinates: str = input(
-                "Enter new coordinates as floats in format 'x,y,z': "
-            )
-            l_coordinates: list[str] = coordinates.split(",")
-            if len(l_coordinates) != 3:
-                raise ValueError(
-                    "Invalid syntax: exactly 3 coordinates are required."
-                )
-            l_coordinates = split_coordinates(l_coordinates)
-            t_coordinates: tuple[float, float, float] = str_to_float(
-                l_coordinates
-            )
-            valid = True
+            x, y, z = text.split(",")
+        except ValueError:
+            print("Invalid syntax")
+            continue
+        values: list[float] = []
+        try:
+            for part in (x, y, z):
+                values.append(float(part.strip()))
+            return (values[0], values[1], values[2])
         except ValueError as err:
-            print(f"Error: {err}")
-    return t_coordinates
+            print(f"Error on parameter '{part.strip()}': {err}")
 
 
 def calc_distance(
@@ -58,6 +33,7 @@ def calc_distance(
 
 def ft_coordinate_system() -> None:
     point1: tuple[float, float, float] = (0.0, 0.0, 0)
+    print("Get a first set of coordinates")
     point2: tuple[float, float, float] = get_player_pos()
     print()
     print(f"Got a first tuple: {point2}")
@@ -75,4 +51,7 @@ def ft_coordinate_system() -> None:
 
 if __name__ == "__main__":
     print("=== Game Coordinate System ===")
-    ft_coordinate_system()
+    try:
+        ft_coordinate_system()
+    except Exception:
+        print("\n\nInput stopped, exiting.")
