@@ -36,14 +36,11 @@ def gen_event() -> Generator[tuple[str, str], None, None]:
 
 def consume_event(
     events: list[tuple[str, str]],
-) -> Generator[list[tuple[str, str]], None, None]:
-
+) -> Generator[tuple[str, str], None, None]:
     while events:
         event: tuple[str, str] = rand.choice(events)
-        print(f"Got event from list: {event}")
         events.remove(event)
-        print(f"Remains in list: {events}")
-        yield events
+        yield event
 
 
 def ft_data_stream() -> None:
@@ -52,21 +49,15 @@ def ft_data_stream() -> None:
         ev: tuple[str, str] = next(event)
         print(f"Event {n}: Player {ev[0]} did action {ev[1]}")
 
-    list_events: list[tuple[str, str]] = list()
-    i = 0
-    while i < 10:
-        ev = next(event)
-        list_events.append(ev)
-        i += 1
+    list_events: list[tuple[str, str]] = []
+    for _ in range(10):
+        list_events.append(next(event))
 
     print(f"Built list of 10 events: {list_events}")
 
-    c_event: Generator[list[tuple[str, str]], None, None] = (
-        consume_event(list_events)
-    )
-    check_list = next(c_event)
-    while len(check_list):
-        check_list = next(c_event)
+    for e in consume_event(list_events):
+        print(f"Got event from list: {e}")
+        print(f"Remains in list: {list_events}")
 
 
 if __name__ == "__main__":
