@@ -1,8 +1,6 @@
 import random as rand
 
-
-def gen_player_achievements() -> set[str]:
-    achievements: list[str] = [
+achievements: list[str] = [
         "All work and no play makes Jack a dull boy",
         "Attendee",
         "Bonus Hunter",
@@ -34,11 +32,14 @@ def gen_player_achievements() -> set[str]:
         "Worldbuilder",
         "Writer's soul",
     ]
+
+
+def gen_player_achievements() -> set[str]:
     player_achievements: set[str] = set()
     rand_nbr_ach: int = rand.randint(1, 10)
     i: int = 0
     while i < rand_nbr_ach:
-        randint = rand.randint(0, 29)
+        randint = rand.randint(0, len(achievements) - 1)
         player_achievements.add(achievements[randint])
         i += 1
     return player_achievements
@@ -102,20 +103,11 @@ def ft_achievement_tracker() -> None:
         i += 1
 
     print()
-    players_miss: list[set[str]] = []
+    all_achievements: set[str] = set(achievements)
     i = 0
     while i < len(players_name):
-        others = set()
-        j = 0
-        while j < len(players_name):
-            if i != j:
-                others = others.union(players[j])
-            j += 1
-        players_miss.append(others.difference(players[i]))  # -
-        i += 1
-    i = 0
-    while i < len(players_name):
-        ft_print_set(players_miss[i], f"{players_name[i]} is missing")
+        missing = all_achievements.difference(players[i])
+        ft_print_set(missing, f"{players_name[i]} is missing:")
         i += 1
 
 
