@@ -1,7 +1,7 @@
 import sys
 
 
-def game(scores: list) -> None:
+def game(scores: list[int]) -> None:
     print(" Scores processed :", scores)
     print("----------------------------------------")
     print(f" Total players    : {len(scores)}")
