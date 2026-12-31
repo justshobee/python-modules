@@ -16,6 +16,10 @@ def parse_arg() -> dict[str, int]:
                 try:
                     item_name: str = value[0]
                     quantity: int = int(value[1])
+                    if quantity < 0 or not item_name:
+                        raise Exception(
+                            f"Error - invalid parameter '{argv[i]}'"
+                        )
                     inventory[item_name] = quantity
                 except ValueError:
                     msg: str = (
@@ -23,6 +27,8 @@ def parse_arg() -> dict[str, int]:
                         f"invalid literal for int() with base 10: '{value[1]}'"
                     )
                     raise ValueError(msg)
+                except Exception as err:
+                    raise Exception(err)
         except Exception as err:
             print(err)
         except ValueError as err:
@@ -31,18 +37,11 @@ def parse_arg() -> dict[str, int]:
     return inventory
 
 
-def ret_list_key(inventory_dict: dict[str, int]) -> list[str]:
-    inventory_list: list[str] = list()
-    for key in inventory_dict:
-        inventory_list.append(key)
-    return inventory_list
-
-
 def ft_inventory_system() -> None:
     inventory_dict: dict[str, int] = parse_arg()
     print(f"Got inventory: {inventory_dict}")
 
-    inventory_list: list[str] = ret_list_key(inventory_dict)
+    inventory_list: list[str] = list(inventory_dict.keys())
     print(f"Item list: {inventory_list}")
 
     sum_val: int = sum(inventory_dict.values())
@@ -52,7 +51,8 @@ def ft_inventory_system() -> None:
     max_item: tuple[str, int] | None = None
 
     for key, val in inventory_dict.items():
-        print(f"Item {key} represents {round((val / sum_val) * 100, 1)}%")
+        percent: float = val / sum_val * 100 if sum_val else 0.0
+        print(f"Item {key} represents {round(percent, 1)}%")
         if min_item is None or val < min_item[1]:
             min_item = (key, val)
         if max_item is None or val > max_item[1]:
