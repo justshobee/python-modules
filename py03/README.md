@@ -104,8 +104,6 @@ for f in ex*/*.py; do mypy "$f"; done
 - [Python tutorial: Generators](https://docs.python.org/3/tutorial/classes.html#generators)
 - [W3Schools: Python](https://www.w3schools.com/python/)
 
-**AI usage:** AI was used to explain concepts, review the code, suggest fixes and write a local test script.
-
 ---
 
 <p align="left">
